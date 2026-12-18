@@ -1,0 +1,68 @@
+# Peticiones de ejemplo. En Visual Studio aparece "Enviar solicitud" encima de cada una.
+# Arranca la API antes (perfil https). Los ids corresponden a los datos de Database/02_datos_demo.sql
+# ejecutado sobre una base de datos vacía.
+
+@host = https://localhost:7005
+
+### Autores
+GET {{host}}/api/Autores
+
+### Libros de un autor
+GET {{host}}/api/Libros/autor/1
+
+### Búsqueda parcial por título
+GET {{host}}/api/Libros/buscar?titulo=muerte
+
+### Crear un libro
+POST {{host}}/api/Libros
+Content-Type: application/json
+
+{
+  "titulo": "Libro de prueba",
+  "isbn": "999-TEST-001",
+  "añoPublicacion": 2024,
+  "autorId": 1,
+  "ejemplaresTotales": 3
+}
+
+### Crear un usuario con email no válido (400)
+POST {{host}}/api/Usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Prueba",
+  "email": "hola"
+}
+
+### Todos los préstamos (los de más de 15 días sin devolver salen como "Retrasado")
+GET {{host}}/api/Prestamos
+
+### Préstamos de un usuario
+GET {{host}}/api/Prestamos/usuario/1
+
+### Préstamos activos
+GET {{host}}/api/Prestamos/activos
+
+### Préstamos retrasados
+GET {{host}}/api/Prestamos/retrasados
+
+### Nuevo préstamo (resta un ejemplar al libro)
+POST {{host}}/api/Prestamos
+Content-Type: application/json
+
+{
+  "usuarioId": 6,
+  "libroId": 1
+}
+
+### Préstamo de un libro sin ejemplares (400)
+POST {{host}}/api/Prestamos
+Content-Type: application/json
+
+{
+  "usuarioId": 6,
+  "libroId": 9
+}
+
+### Devolver un préstamo (suma un ejemplar al libro)
+PATCH {{host}}/api/Prestamos/1/devolver

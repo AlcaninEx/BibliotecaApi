@@ -1,0 +1,24 @@
+# Carpetas generadas al compilar
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Configuración local de Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userprefs
+
+# Paquetes NuGet descargados
+packages/
+*.nupkg
+
+# Resultados de tests
+TestResults/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
